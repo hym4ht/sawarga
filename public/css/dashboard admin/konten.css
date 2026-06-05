@@ -1,0 +1,426 @@
+/* =====================================================
+   SAWARGA — Manajemen Konten Page CSS
+   File  : public/css/dashboard admin/konten.css
+   ===================================================== */
+
+/* ── Variables (fallback) ── */
+:root {
+    --primary:    #0B132B;
+    --green:      #0AD18B;
+    --green-dark: #0B8A56;
+    --bg-page:    #F4F5F8;
+    --bg-card:    #FFFFFF;
+    --white:      #FFFFFF;
+    --text-dark:  #1E293B;
+    --text-muted: #64748B;
+    --text-light: #94A3B8;
+    --border:     #E8ECF0;
+}
+
+/* =====================================================
+   TOP HEADER — breadcrumb variant for this page
+   ===================================================== */
+.header-breadcrumb {
+    flex: 1;
+}
+.breadcrumb-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Compact search for header */
+.header-search-sm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-page);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 7px 14px;
+    transition: border-color 0.2s;
+}
+.header-search-sm:focus-within { border-color: var(--green); }
+.header-search-sm i  { font-size: 13px; color: var(--text-light); }
+.header-search-sm input {
+    border: none; outline: none; background: transparent;
+    font-size: 13px; color: var(--text-dark); width: 160px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.header-search-sm input::placeholder { color: var(--text-light); }
+
+/* =====================================================
+   PAGE HEADER
+   ===================================================== */
+.konten-page-header {
+    margin-bottom: 24px;
+}
+.konten-page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+.konten-page-subtitle {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* =====================================================
+   CONTENT CARD (shared container)
+   ===================================================== */
+.konten-card {
+    background-color: var(--bg-card);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 28px 28px 20px;
+    margin-bottom: 20px;
+}
+
+/* Section heading with green left border */
+.section-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    border-left: 3px solid var(--green);
+    padding-left: 12px;
+    margin-bottom: 22px;
+    line-height: 1.3;
+}
+.section-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+.section-heading-row .section-heading { margin-bottom: 0; }
+
+/* Verified badge */
+.verified-badge {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--green-dark);
+    background-color: #D1FAE5;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #A7F3D0;
+}
+
+/* Card footer */
+.card-footer-actions {
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+}
+.btn-simpan {
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn-simpan:hover {
+    background-color: #161E3F;
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   SECTION 1: Perangkat Desa
+   ===================================================== */
+.perangkat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.perangkat-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #FAFAFA;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: box-shadow 0.2s ease;
+}
+.perangkat-row:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+.drag-handle {
+    color: var(--text-light);
+    font-size: 13px;
+    cursor: grab;
+    flex-shrink: 0;
+    padding: 4px;
+}
+.drag-handle:active { cursor: grabbing; }
+
+.perangkat-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+}
+.perangkat-avatar img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.avatar-placeholder {
+    background-color: #F1F5F9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 20px;
+}
+
+.perangkat-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.field-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--text-light);
+    text-transform: uppercase;
+}
+
+.field-input {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    background-color: var(--white);
+    outline: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: border-color 0.2s ease;
+}
+.field-input:focus { border-color: var(--green); }
+.field-input::placeholder { color: var(--text-light); font-weight: 500; }
+.field-jabatan { color: var(--green-dark); }
+.field-jabatan:not(:placeholder-shown) { color: var(--green-dark); }
+
+.delete-row-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    background-color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+.delete-row-btn:hover {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    color: #EF4444;
+}
+
+/* Add button */
+.btn-add-perangkat {
+    width: 100%;
+    padding: 14px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.btn-add-perangkat:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background-color: #F0FDF9;
+}
+
+/* =====================================================
+   SECTION 2: Profil Footer & Kontak
+   ===================================================== */
+.form-group {
+    margin-bottom: 16px;
+}
+.form-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+.form-input,
+.form-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    background-color: var(--white);
+    outline: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+    resize: vertical;
+}
+.form-input:focus,
+.form-textarea:focus { border-color: var(--green); }
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--text-light); }
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 16px;
+}
+.form-textarea-sm { resize: none; }
+
+/* =====================================================
+   SECTION 3: Two-column grid (Peta + Sosial)
+   ===================================================== */
+.konten-two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    align-items: start;
+}
+.konten-two-col .konten-card { margin-bottom: 0; }
+
+/* Embed input with copy button */
+.embed-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.embed-input-wrapper .form-input { margin-bottom: 0; }
+.copy-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+.copy-btn:hover { border-color: var(--green); color: var(--green-dark); }
+
+/* Map preview */
+.map-preview {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 14px 0 0;
+    height: 200px;
+}
+.map-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.map-preview-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(11, 19, 43, 0.72);
+    color: rgba(255,255,255,0.9);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.map-preview-label span {
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    font-size: 9.5px;
+}
+
+/* Media Sosial */
+.sosial-list { display: flex; flex-direction: column; }
+.sosial-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sosial-input-wrapper .form-input { flex: 1; }
+.sosial-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    color: var(--white);
+}
+.sosial-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.sosial-fb { background-color: #1877F2; }
+.sosial-yt { background-color: #FF0000; }
+.sosial-tw { background-color: #000000; }
+
+.sosial-info-box {
+    background-color: #F0FDF9;
+    border: 1px solid #A7F3D0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--green-dark);
+    line-height: 1.65;
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+.sosial-info-box i { margin-top: 2px; flex-shrink: 0; }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1024px) {
+    .konten-two-col { grid-template-columns: 1fr; }
+    .form-row-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .konten-page-title { font-size: 20px; }
+    .konten-card { padding: 20px 16px 16px; }
+    .perangkat-row { flex-wrap: wrap; }
+}

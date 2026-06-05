@@ -1,0 +1,292 @@
+/* =========================================================
+   DETAIL STRUKTUR ORGANISASI CSS
+   Modern, responsive, dynamic design with rich aesthetics.
+   ========================================================= */
+
+:root {
+    --ds-primary: #059669; /* Emerald 600 */
+    --ds-primary-dark: #047857; /* Emerald 700 */
+    --ds-secondary: #0f172a; /* Slate 900 */
+    --ds-accent: #10b981; /* Emerald 500 */
+    --ds-bg: #f8fafc; /* Slate 50 */
+    --ds-card-bg: #ffffff;
+    --ds-text: #334155; /* Slate 700 */
+    --ds-text-light: #64748b; /* Slate 500 */
+    --ds-border: #e2e8f0; /* Slate 200 */
+    --ds-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ds-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --ds-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    background-color: var(--ds-bg);
+}
+
+/* --- Hero Section --- */
+.ds-hero {
+    background: linear-gradient(135deg, var(--ds-secondary) 0%, #1e293b 100%);
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.ds-hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ds-hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.ds-hero-subtitle {
+    font-size: 1.125rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Main Container --- */
+.ds-container {
+    max-width: 1200px;
+    margin: -3rem auto 4rem;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 20;
+}
+
+/* --- Kepala Desa Card (Top Node) --- */
+.ds-kepala-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.ds-card-kepala {
+    background: var(--ds-card-bg);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: var(--ds-shadow-lg);
+    border: 1px solid var(--ds-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-card-kepala::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--ds-primary), var(--ds-accent));
+}
+
+.ds-card-kepala:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ds-shadow-hover);
+}
+
+.ds-avatar-kepala {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1.5rem;
+    border: 4px solid var(--ds-bg);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.ds-name-kepala {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ds-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.ds-title-kepala {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--ds-primary-dark);
+    padding: 0.25rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* --- Connector Lines --- */
+.ds-connector-vertical {
+    width: 2px;
+    height: 40px;
+    background-color: var(--ds-primary);
+    margin: 0 auto;
+    opacity: 0.5;
+}
+
+.ds-connector-horizontal {
+    width: 100%;
+    max-width: 800px;
+    height: 2px;
+    background-color: var(--ds-primary);
+    margin: 0 auto;
+    position: relative;
+    opacity: 0.5;
+}
+
+.ds-connector-horizontal::before,
+.ds-connector-horizontal::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--ds-primary);
+}
+.ds-connector-horizontal::before { left: 0; }
+.ds-connector-horizontal::after { right: 0; }
+
+/* --- Staff Grid --- */
+.ds-staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--ds-border);
+}
+
+/* --- Staff Card --- */
+.ds-card-staff {
+    background: var(--ds-card-bg);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: var(--ds-shadow);
+    border: 1px solid var(--ds-border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-card-staff::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background-color: var(--ds-primary);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+}
+
+.ds-card-staff:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ds-shadow-lg);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.ds-card-staff:hover::before {
+    transform: scaleY(1);
+}
+
+.ds-avatar-staff {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ds-bg);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.ds-info-staff {
+    flex: 1;
+    min-width: 0; /* for text truncation */
+}
+
+.ds-name-staff {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--ds-secondary);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ds-title-staff {
+    font-size: 0.875rem;
+    color: var(--ds-text-light);
+    font-weight: 500;
+    display: block;
+    line-height: 1.4;
+}
+
+/* --- Empty State --- */
+.ds-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--ds-card-bg);
+    border-radius: 1rem;
+    border: 1px dashed var(--ds-border);
+    color: var(--ds-text-light);
+}
+
+.ds-empty i {
+    font-size: 3rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.ds-empty h3 {
+    font-size: 1.25rem;
+    color: var(--ds-secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ds-hero {
+        padding: 5rem 1.5rem 3rem;
+    }
+    .ds-hero-title {
+        font-size: 2rem;
+    }
+    .ds-staff-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        border-top: none; /* Menghilangkan garis pembatas atas di HP */
+    }
+    .ds-connector-horizontal {
+        display: none; /* Hide horizontal connector on mobile, keep vertical layout */
+    }
+    .ds-card-staff {
+        max-width: 320px;
+        margin: 0 auto; /* Supaya kartu staff di HP posisinya di tengah */
+        justify-content: flex-start;
+    }
+}

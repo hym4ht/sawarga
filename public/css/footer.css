@@ -1,0 +1,238 @@
+/* ======================================================================
+   FILE: footer.css
+   PERBAIKAN: Warna disamakan dengan Navbar (#F8FAFC) tanpa garis pembatas 
+   agar footer menyatu mulus (seamless) dengan halaman.
+   ====================================================================== */
+
+.footer {
+    /* Background navy gelap */
+    background-color: #0B132B;
+
+    padding: 40px 0 20px;
+    /* Padding dipangkas biar gak boros layar */
+
+    /* Border top tipis agar ada gradasi */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+
+    font-family: 'Manrope', sans-serif;
+    color: #FFFFFF;
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1.8fr;
+    gap: 30px;
+    margin-bottom: 25px;
+    align-items: start;
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+}
+
+.footer-desc {
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: 16px;
+    opacity: 0.9;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    border-color: #0AD18B;
+    /* Secondary */
+    color: #0AD18B;
+    /* Secondary */
+    transform: translateY(-2px);
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-map h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: #94A3B8;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+.footer-contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-contact ul li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.footer-contact ul li i {
+    color: #FFFFFF;
+    /* Icon warna putih */
+    margin-top: 2px;
+}
+
+/* Ukuran normal 180px */
+.footer .map-container {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.footer-system {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: #0AD18B;
+    /* Secondary */
+    font-size: 11px;
+}
+
+.dot-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #0AD18B;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(10, 209, 139, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(10, 209, 139, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(10, 209, 139, 0);
+    }
+}
+
+/* Responsif Mobile */
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer {
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    /* Footer brand tetap block normal (tidak flex-col) */
+    .footer-brand {
+        display: block;
+    }
+
+    .footer-desc {
+        max-width: 100%;
+    }
+
+    /* social-links: TETAP mendatar, hanya di-center */
+    .social-links {
+        display: flex;
+        flex-direction: row;       /* mendatar */
+        flex-wrap: wrap;           /* wrap kalau terlalu banyak */
+        align-items: center;
+        justify-content: center;   /* center di mobile */
+        gap: 10px;
+    }
+
+    /* Contact list: tetap flex-row per item */
+    .footer-contact ul li {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

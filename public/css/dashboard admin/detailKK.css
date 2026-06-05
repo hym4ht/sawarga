@@ -1,0 +1,337 @@
+/* ============================================================
+   SAWARGA — Detail KK CSS  (rebuilt to match reference design)
+   ============================================================ */
+
+/* ── PAGE HEADER ── */
+.dkk-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.dkk-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin: 0 0 6px;
+}
+
+.dkk-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    font-weight: 500;
+}
+
+.dkk-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    transition: all 0.2s;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.dkk-back-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--input-bg);
+}
+
+/* ── MAIN CARD ── */
+.dkk-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* ── CARD TOP: KK Info Row ── */
+.dkk-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dkk-kk-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dkk-kk-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.dkk-kk-number {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    font-family: 'Courier New', monospace;
+}
+
+.dkk-total-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.dkk-total-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.dkk-total-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #10b981;  /* green */
+}
+
+/* ── TABLE ── */
+.dkk-table-wrap {
+    
+}
+
+.dkk-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dkk-table thead th {
+    padding: 14px 24px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    white-space: nowrap;
+}
+
+.dkk-table tbody tr {
+    transition: background 0.15s;
+}
+
+.dkk-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.dkk-table tbody td {
+    padding: 16px 24px;
+    font-size: 14px;
+    color: var(--text-dark);
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.dkk-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── TABLE CELL TYPES ── */
+.dkk-td-nama {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.dkk-td-nik {
+    font-size: 13px;
+    color: #475569;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.3px;
+}
+
+.dkk-th-aksi,
+.dkk-td-aksi {
+    text-align: right;
+}
+
+/* ── HUBUNGAN BADGES ── */
+.dkk-badge-hub {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Kepala Keluarga */
+.hub-head {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+/* Istri */
+.hub-istri {
+    background-color: #fce7f3;
+    color: #be185d;
+}
+
+/* Anak, Orang Tua, dll */
+.hub-lain {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+/* ── STATUS BADGES ── */
+.dkk-badge-status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.status-aktif {
+    color: #10b981;
+}
+
+.status-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background-color: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* ── ACTION BUTTONS ── */
+.dkk-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dkk-btn-action {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+}
+
+.dkk-btn-edit {
+    color: #64748b;
+}
+
+.dkk-btn-edit:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.dkk-btn-del {
+    color: #94a3b8;
+}
+
+.dkk-btn-del:hover {
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+/* ── EMPTY STATE ── */
+.dkk-empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: #94a3b8;
+}
+
+.dkk-empty i {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.dkk-empty span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .dkk-page-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .dkk-card-top {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .dkk-total-info {
+        align-items: flex-start;
+    }
+
+    .dkk-table thead th,
+    .dkk-table tbody td {
+        padding: 12px 16px;
+    }
+
+    .dkk-kk-number {
+        font-size: 18px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   STANDAR TOMBOL AKSI TABEL — SAWARGA
+   ═══════════════════════════════════════ */
+.td-aksi {
+    text-align: center; vertical-align: middle;
+}
+.aksi-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #64748B;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    font-family: inherit;
+}
+.aksi-btn:hover {
+    border-color: #0B132B; color: #0B132B; background-color: #F1F5F9;
+}
+.aksi-delete:hover {
+    border-color: #EF4444; color: #EF4444; background-color: #FEF2F2;
+}

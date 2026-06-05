@@ -1,0 +1,193 @@
+/* =====================================================
+   SAWARGA — Input Unit Posyandu CSS
+   File  : public/css/dashboard admin/inputunit.css
+   ===================================================== */
+
+:root {
+    --primary:    #0B132B;
+    --green:      #0AD18B;
+    --green-dark: #0B8A56;
+    --bg-page:    #F4F5F8;
+    --bg-card:    #FFFFFF;
+    --white:      #FFFFFF;
+    --text-dark:  #1E293B;
+    --text-muted: #64748B;
+    --text-light: #94A3B8;
+    --border:     #E8ECF0;
+    --input-bg:   #E2E8F0;
+}
+
+/* Page Header */
+.iu-page-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px; margin-bottom: 24px;
+}
+.iu-title {
+    font-size: 28px; font-weight: 800;
+    color: var(--primary); letter-spacing: -0.5px; margin-bottom: 4px;
+}
+.iu-subtitle { font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+
+.btn-batal-kembali {
+    display: flex; align-items: center; gap: 8px;
+    background-color: var(--white); color: var(--text-dark);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px;
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.2s; text-decoration: none;
+}
+.btn-batal-kembali:hover { border-color: var(--text-light); transform: translateY(-1px); }
+
+/* Form Card */
+.iu-form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 18px; 
+    padding: 32px;
+}
+
+.iu-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.iu-form-group {
+    margin-bottom: 24px;
+}
+.iu-form-group label {
+    display: block; font-size: 11px; font-weight: 800; 
+    color: var(--text-dark); margin-bottom: 8px; letter-spacing: 0.5px;
+}
+.iu-input, .iu-textarea {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px; color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+.iu-input:focus, .iu-textarea:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+.iu-input::placeholder, .iu-textarea::placeholder {
+    color: var(--text-light);
+}
+
+.iu-textarea {
+    height: 160px;
+    resize: none;
+}
+
+/* Coord row */
+.iu-coord-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Map Preview */
+.iu-map-preview {
+    position: relative;
+    width: 100%; height: 160px;
+    background-color: #C8E6C9;
+    background-image: 
+        linear-gradient(45deg, #A1E1AA 25%, transparent 25%, transparent 75%, #A1E1AA 75%, #A1E1AA),
+        linear-gradient(45deg, #A1E1AA 25%, transparent 25%, transparent 75%, #A1E1AA 75%, #A1E1AA);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    border-radius: 10px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+.iu-map-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle, transparent 20%, rgba(255,255,255,0.4) 100%);
+}
+.iu-pin {
+    position: absolute;
+    color: var(--green-dark); font-size: 32px;
+    top: 40%; left: 60%;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3));
+    z-index: 2;
+}
+
+.iu-gps-badge {
+    position: absolute; bottom: 12px; left: 12px;
+    background-color: var(--white); color: var(--text-dark);
+    font-size: 9px; font-weight: 800; padding: 6px 12px;
+    border-radius: 20px; display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+.iu-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background-color: var(--green);
+}
+
+.iu-map-note {
+    font-size: 11px; color: var(--text-light); font-style: italic;
+    margin-top: 8px;
+}
+
+/* Divider & Footer */
+.iu-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 32px 0;
+}
+
+.iu-form-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding-bottom: 40px;
+}
+
+.btn-batal-text {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-batal-text:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.btn-simpan {
+    padding: 10px 20px;
+    background-color: #0f172a;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-simpan:hover {
+    background-color: #1e293b;
+}
+
+@media (max-width: 900px) {
+    .iu-form-grid { grid-template-columns: 1fr; gap: 0; }
+    .iu-page-header { flex-direction: column; }
+}

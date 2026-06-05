@@ -1,0 +1,197 @@
+/* public/css/dashboard admin/inputkategori.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Back Link */
+.ik-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+}
+
+.ik-back-link:hover {
+    color: #0F172A;
+}
+
+/* Page Header */
+.ik-page-header {
+    margin-bottom: 32px;
+}
+
+.ik-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 8px 0;
+}
+
+.ik-subtitle {
+    font-size: 14px;
+    color: #64748B;
+    margin: 0;
+}
+
+/* Form Container */
+.ik-form-container {
+    width: 100%;
+}
+
+.ik-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #F1F5F9;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #334155;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-input::placeholder {
+    color: #94A3B8;
+}
+
+.form-input:focus {
+    border-color: #0F172A;
+    background-color: #FFFFFF;
+}
+
+.input-hint {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    width: 100%;
+    appearance: none;
+    padding: 14px 40px 14px 16px;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #475569;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.select-wrapper select:focus {
+    border-color: #0F172A;
+    background-color: #FFFFFF;
+}
+
+.select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748B;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+/* Actions */
+
+.btn-batal {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-batal:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.btn-submit {
+    padding: 10px 20px;
+    background-color: #0F172A; /* Dark blue */
+    border: none;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1E293B;
+}
+
+/* ── Toast Notification ── */
+.toast-pengaduan {
+    position: fixed; top: 24px; right: 24px; z-index: 9999;
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border-left: 5px solid #10b981;
+    border-radius: 14px; padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    min-width: 300px; max-width: 420px;
+    animation: toastSlideIn 0.35s cubic-bezier(.4,0,.2,1) both;
+    transition: opacity 0.4s, transform 0.4s;
+}
+.toast-icon-wrap {
+    width: 42px; height: 42px; background: #ecfdf5; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #10b981; flex-shrink: 0;
+}
+.toast-body-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.toast-body-text strong { font-size: 14px; font-weight: 800; color: #1e293b; }
+.toast-body-text span { font-size: 13px; color: #64748b; }
+.toast-close-btn { background: none; border: none; color: #94a3b8; font-size: 15px; cursor: pointer; padding: 4px; }
+@keyframes toastSlideIn { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .ik-card { padding: 24px 20px; }
+    .ik-title { font-size: 20px; }
+    .ik-title { font-size: 20px; }
+    .btn-batal, .btn-submit { width: 100%; justify-content: center; text-align: center; margin: 0; }
+}

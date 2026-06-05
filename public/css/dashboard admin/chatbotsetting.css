@@ -1,0 +1,274 @@
+/* =========================================
+   CHATBOT SETTINGS CSS
+   ========================================= */
+
+.cs-page-header {
+    margin-bottom: 24px;
+}
+
+.cs-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+    display: none; /* Might be handled by global layout, but keep it here just in case */
+}
+
+.cs-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.cs-section {
+    padding: 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cs-section:last-of-type {
+    border-bottom: none;
+}
+
+.visibility-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cs-section-info {
+    flex: 1;
+}
+
+.cs-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.cs-section-title.uppercase {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #475569;
+}
+
+.cs-section-desc {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+/* Toggle Switch */
+.cs-toggle {
+    position: relative;
+    width: 48px;
+    height: 24px;
+}
+
+.cs-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #10b981; /* Green color similar to the image */
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+/* Textarea */
+.cs-textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #334155;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease;
+    line-height: 1.5;
+}
+
+.cs-textarea:focus {
+    border-color: #94a3b8;
+}
+
+/* Quick Actions Header */
+.cs-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.btn-add-action {
+    background: transparent;
+    border: 1px solid #10b981;
+    color: #10b981;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-add-action:hover {
+    background: #ecfdf5;
+}
+
+/* Quick Actions List */
+.qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qa-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    transition: box-shadow 0.2s ease;
+}
+
+.qa-item:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.qa-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.drag-icon {
+    color: #cbd5e1;
+    cursor: grab;
+    font-size: 16px;
+}
+
+.qa-item-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.qa-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.qa-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    transition: color 0.2s ease;
+}
+
+.qa-btn:hover {
+    color: #475569;
+}
+
+.btn-discard {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-discard:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.btn-save {
+    padding: 10px 20px;
+    background-color: #0f172a;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-save:hover {
+    background-color: #1e293b;
+}
+
+/* ── Toast Notification ── */
+.toast-pengaduan {
+    position: fixed; top: 24px; right: 24px; z-index: 9999;
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border-left: 5px solid #10b981;
+    border-radius: 14px; padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    min-width: 300px; max-width: 420px;
+    animation: toastSlideIn 0.35s cubic-bezier(.4,0,.2,1) both;
+    transition: opacity 0.4s, transform 0.4s;
+}
+.toast-icon-wrap {
+    width: 42px; height: 42px; background: #ecfdf5; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #10b981; flex-shrink: 0;
+}
+.toast-body-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.toast-body-text strong { font-size: 14px; font-weight: 800; color: #1e293b; }
+.toast-body-text span { font-size: 13px; color: #64748b; }
+.toast-close-btn { background: none; border: none; color: #94a3b8; font-size: 15px; cursor: pointer; padding: 4px; }
+@keyframes toastSlideIn { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }

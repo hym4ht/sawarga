@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ── Container ── */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ── Main Content ── */
+.dash-main { padding: 40px 20px 80px; width: 100%; }
+
+/* Navbar handled by navbaruser.css + Tailwind classes (sticky, backdrop-blur) */
+
+/* ── Hero Banner ── */
+.dash-hero {
+    background-color: #120A45;
+    border-radius: 20px;
+    padding: 48px 40px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+    color: #ffffff;
+    min-height: 160px;
+}
+
+.dash-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 65%;
+    min-width: 0;
+}
+
+.dash-hero-content h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.dash-hero-content p {
+    font-size: 15px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.dash-hero-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.05) 100%);
+    z-index: 1;
+}
+
+/* ── Content Grid ── */
+.dash-content-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ── Profile Card ── */
+.dash-sidebar { min-width: 0; }
+
+.profile-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.06), 0 4px 12px -2px rgba(37, 99, 235, 0.03);
+    border: 1px solid rgba(37, 99, 235, 0.06);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar-initial {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0B132B 0%, #1C3D6B 100%);
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800;
+    flex-shrink: 0; letter-spacing: -0.5px;
+}
+
+.profile-title h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px; font-weight: 800; color: #1e1b4b;
+    word-break: break-word;
+}
+.profile-title p {
+    margin: 0; font-size: 13px; color: #94a3b8; font-weight: 500;
+}
+
+.profile-name {
+    margin: 0 0 2px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b132b;
+    word-break: break-word;
+    letter-spacing: -0.5px;
+}
+
+.profile-details { display: flex; flex-direction: column; gap: 20px; }
+
+.profile-item { display: flex; flex-direction: column; gap: 6px; }
+.profile-item .label {
+    font-size: 11px; font-weight: 800; color: #94a3b8;
+    letter-spacing: 0.5px; text-transform: uppercase;
+}
+.profile-item .value { font-size: 14px; color: #1e293b; font-weight: 600; word-break: break-word; }
+
+.monospaced { font-family: 'Courier New', Courier, monospace; letter-spacing: 1.5px; font-size: 13px; }
+.with-icon { display: flex; align-items: center; gap: 8px; }
+.text-green { color: #10b981; }
+
+.badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 2px;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-unverified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 2px;
+    border: 1px solid #fde68a;
+}
+
+/* ── Services Section ── */
+.dash-services { min-width: 0; }
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.section-header h2 { margin: 0; font-size: 20px; font-weight: 800; color: #120A45; }
+
+.badge-online {
+    background: #d1fae5; color: #059669;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+}
+.badge-online i { font-size: 8px; }
+
+/* ── Services Grid ── */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.06), 0 4px 12px -2px rgba(37, 99, 235, 0.03);
+    border: 1px solid rgba(37, 99, 235, 0.06);
+    display: flex; flex-direction: column;
+    min-width: 0;
+}
+
+.card-bg-number {
+    position: absolute; top: 10px; right: 16px;
+    font-size: 56px; font-weight: 800; color: #f1f5f9;
+    z-index: 1; line-height: 1; pointer-events: none;
+}
+
+.card-icon {
+    width: 46px; height: 46px;
+    background: #f8fafc; border-radius: 12px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 20px; color: #120A45;
+    margin-bottom: 20px; position: relative; z-index: 2; flex-shrink: 0;
+}
+.card-icon.text-red-icon   { color: #ef4444; background: #fef2f2; }
+.card-icon.text-green-icon { color: #10b981; background: #ecfdf5; }
+
+.card-info { position: relative; z-index: 2; margin-bottom: 28px; }
+.card-info h3 { margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: #120A45; }
+.card-info p  { margin: 0; font-size: 13px; color: #64748b; line-height: 1.4; }
+
+.card-stat {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    position: relative; z-index: 2; margin-top: auto;
+    flex-wrap: wrap; gap: 8px;
+}
+
+.stat-number { font-size: 32px; font-weight: 800; color: #120A45; line-height: 1; }
+.stat-label  { font-size: 11px; font-weight: 800; letter-spacing: 0.5px; }
+.stat-label.text-blue  { color: #94a3b8; }
+.stat-label.text-red   { color: #ef4444; }
+.stat-label.text-green { color: #10b981; }
+
+/* ============================================================
+   RESPONSIF TABLET (max-width: 991px)
+   ============================================================ */
+@media (max-width: 991px) {
+    .dash-main { padding: 28px 16px 60px; }
+
+    /* Grid jadi 1 kolom di tablet */
+    .dash-content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dash-hero-content { max-width: 100%; }
+    .dash-hero { padding: 36px 28px; }
+    .dash-hero-content h1 { font-size: 30px; }
+}
+
+/* ============================================================
+   RESPONSIF HP (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .dash-main { padding: 20px 12px 60px; }
+
+    .dash-hero { padding: 28px 20px; border-radius: 16px; margin-bottom: 24px; }
+    .dash-hero-content h1 { font-size: 24px; }
+    .dash-hero-content p  { font-size: 14px; }
+
+    /* Services cards: 1 kolom di HP */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .profile-card { padding: 20px; }
+    .card-bg-number { font-size: 40px; }
+}
+
+/* ============================================================
+   RESPONSIF HP KECIL (max-width: 576px)
+   ============================================================ */
+@media (max-width: 576px) {
+    .dash-hero-content h1 { font-size: 20px; }
+
+    /* Services: 2 kolom di HP kecil (lebih hemat ruang) */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .service-card { padding: 20px 16px; }
+    .stat-number  { font-size: 26px; }
+}

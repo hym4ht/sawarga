@@ -1,0 +1,683 @@
+/* =========================================
+   COLOR PALETTE
+========================================= */
+:root {
+    --primary: #0B132B;
+    --primary-light: #1C2541;
+    --green: #0AD18B;
+    --bg-page: #F8FAFC;
+    --white: #FFFFFF;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-green {
+    color: var(--green);
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mb-50 {
+    margin-bottom: 50px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(11, 19, 43, 0.15);
+}
+
+.btn-search {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.btn-masuk {
+    padding: 10px 24px;
+}
+
+/* Navbar handled by navbar.css component */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-item-dropdown {
+    position: relative;
+}
+
+#layananChevron {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    min-width: 240px;
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 999;
+}
+
+.dropdown-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid var(--white);
+    filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.04));
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-page);
+}
+
+.dropdown-item:hover .dropdown-item-icon {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.dropdown-item-icon {
+    width: 44px;
+    height: 44px;
+    background-color: #EEF0F8;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: var(--primary);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================
+   HERO LAYANAN (MELENGKUNG SEMPURNA)
+========================================= */
+.hero-layanan {
+    background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 100%);
+    padding: 60px 0 80px;
+    text-align: center;
+    color: var(--white);
+    margin: 0 0 24px 0;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(11, 19, 43, 0.05);
+}
+
+.hero-title {
+    font-size: 40px;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.search-box i {
+    color: var(--text-muted);
+    font-size: 18px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+    color: var(--text-dark);
+}
+
+.search-box input::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================================
+   PROSEDUR PENGAJUAN
+========================================= */
+.prosedur {
+    padding: 20px 0 80px;
+}
+
+.section-title {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.underline-center {
+    width: 60px;
+    height: 4px;
+    background-color: var(--green);
+    margin: 0 auto 50px;
+    border-radius: 3px;
+}
+
+.prosedur-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.step {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+}
+
+.step:hover .step-icon {
+    border-color: var(--green);
+    color: var(--green);
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(10, 209, 139, 0.15);
+}
+
+.step-icon {
+    width: 72px;
+    height: 72px;
+    background-color: var(--white);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: var(--primary);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.step-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.step-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.step-line {
+    display: none;
+}
+
+/* =========================================
+   DAFTAR LAYANAN SURAT (CARD SIMETRIS)
+========================================= */
+.daftar-layanan {
+    padding: 0 0 100px;
+}
+
+.layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+}
+
+.layanan-card {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.layanan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+.layanan-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background-color: #EEF2FF;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.badge {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.card-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    color: var(--primary);
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.syarat {
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.syarat-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.syarat ul li {
+    font-size: 13px;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.syarat ul li i {
+    margin-top: 3px;
+    font-size: 14px;
+}
+
+.text-green {
+    color: var(--green);
+}
+
+.btn-primary.w-100 {
+    width: 100%;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: auto;
+}
+
+/* =========================================
+   PAGINATION (SUDAH DIKEMBALIKAN!)
+========================================= */
+.pagination-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+}
+
+.pagination-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+}
+
+.page-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background-color: var(--white);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.page-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.page-btn.active {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* =========================================
+   FOOTER (SUDAH DIKEMBALIKAN!)
+========================================= */
+.footer {
+    background-color: var(--bg-page);
+    padding: 80px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1.5fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.footer-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background-color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border);
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-map h4 {
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: var(--primary);
+}
+
+.footer-links ul li {
+    margin-bottom: 16px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer-contact ul li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-contact i {
+    margin-top: 4px;
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+.map-container {
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.footer-system {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-system .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--green);
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIF HP & TABLET)
+========================================= */
+@media (max-width: 991px) {
+    .prosedur-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-layanan {
+        margin: 0 0 16px 0;
+        border-radius: 0;
+        padding: 60px 20px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .search-box {
+        padding: 12px 20px;
+    }
+
+    .prosedur-steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .step {
+        padding: 10px;
+    }
+
+    .layanan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination-wrapper {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

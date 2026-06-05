@@ -1,0 +1,346 @@
+/* ====== SAWARGA Pengaduan CSS ====== */
+:root {
+    --primary: #0B132B;
+    --primary-light: #1C2541;
+    --green: #0AD18B;
+    --green-dark: #07A36B;
+    --blue: #3B82F6;
+    --bg-page: #F8FAFC;
+    --white: #FFFFFF;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --red: #EF4444;
+    --orange: #F97316;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+body { 
+    background-color: var(--bg-page); 
+    color: var(--text-dark); 
+    line-height: 1.6;
+}
+
+h1,h2,h3,h4,h5 { font-weight: 700; }
+a { text-decoration: none; transition: all 0.3s; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.text-center { text-align: center; }
+.text-green { color: var(--green); }
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+    padding: 14px 28px; 
+    border-radius: 50px; 
+    font-weight: 700; 
+    font-size: 15px; 
+    cursor: pointer; 
+    border: 2px solid transparent; 
+    transition: all 0.3s ease; 
+}
+.btn-dark { background-color: var(--white); color: var(--primary); }
+.btn-dark:hover { background-color: rgba(255, 255, 255, 0.9); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);}
+.btn-outline-dark { background-color: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.5); }
+.btn-outline-dark:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--white); transform: translateY(-2px);}
+
+/* =========================================
+   HERO PENGADUAN
+========================================= */
+.hero-pengaduan { 
+    background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 100%);
+    padding: 60px 0 80px; 
+    text-align: center;
+    color: var(--white);
+    margin: 0 0 24px 0;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(11, 19, 43, 0.05);
+}
+.hero-container { 
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+}
+.hero-content { 
+    width: 100%; 
+    max-width: 750px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hero-badge-top { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    background-color: rgba(255, 255, 255, 0.15); 
+    color: var(--white); 
+    padding: 8px 16px; 
+    border-radius: 50px; 
+    font-size: 12px; 
+    font-weight: 800; 
+    letter-spacing: 1px; 
+    margin-bottom: 24px; 
+}
+.hero-badge-top i { color: var(--green); }
+.hero-title { 
+    font-size: 40px; 
+    color: var(--white); 
+    line-height: 1.2; 
+    letter-spacing: -0.5px; 
+    margin-bottom: 20px; 
+}
+.hero-subtitle { 
+    color: rgba(255, 255, 255, 0.8); 
+    font-size: 16px; 
+    line-height: 1.5; 
+    margin-bottom: 40px; 
+    max-width: 600px;
+}
+.hero-buttons { 
+    display: flex; 
+    gap: 16px; 
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+/* =========================================
+   TRANSPARANSI
+========================================= */
+.transparansi { 
+    background-color: var(--bg-page); 
+    padding: 32px 0 80px; 
+}
+.transparansi-header { 
+    text-align: center;
+    margin-bottom: 50px; 
+}
+.transparansi-header .section-title { 
+    font-size: 32px; 
+    color: var(--primary); 
+    margin-bottom: 8px; 
+}
+.transparansi-header .section-subtitle { 
+    color: var(--text-muted); 
+    font-size: 16px; 
+}
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+}
+.stat-card { 
+    background: var(--white); 
+    border-radius: 24px; 
+    padding: 36px; 
+    border: 1px solid var(--border); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+}
+.stat-label { 
+    font-size: 14px; 
+    color: var(--text-muted); 
+    font-weight: 600; 
+    margin-bottom: 16px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+}
+.stat-value { 
+    font-size: 48px; 
+    font-weight: 800; 
+    color: var(--primary); 
+    display: flex; 
+    align-items: baseline; 
+    gap: 12px; 
+    line-height: 1;
+}
+.stat-card.card-green .stat-value { color: var(--green); }
+
+.trend-up { 
+    font-size: 16px; 
+    background: #f0fdf4; 
+    color: var(--green); 
+    padding: 6px 12px; 
+    border-radius: 50px; 
+}
+.trend-label { 
+    font-size: 14px; 
+    font-weight: 600; 
+    color: var(--text-muted); 
+    text-transform: lowercase; 
+}
+
+/* =========================================
+    PROSEDUR PELAPORAN
+========================================= */
+.prosedur { 
+    padding: 40px 0; 
+    background-color: transparent; 
+}
+.prosedur-wrapper {
+    background-color: var(--white);
+    padding: 60px 40px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.prosedur .section-title { color: var(--primary); font-size: 32px;}
+.underline-center { 
+    width: 60px; 
+    height: 4px; 
+    background-color: var(--green); 
+    margin: 16px auto 50px; 
+    border-radius: 3px; 
+}
+
+.step-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1100px; 
+    margin: 0 auto; 
+}
+.step-card { 
+    text-align: center; 
+    padding: 20px; 
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+}
+.step-card:hover .step-icon {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(11, 19, 43, 0.15);
+}
+.step-icon { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 20px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-size: 28px; 
+    margin: 0 auto 24px; 
+    color: var(--white); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+.step-icon-dark { background-color: var(--primary); }
+.step-icon-blue { background-color: var(--blue); }
+.step-icon-primary { background-color: #6366F1; }
+.step-icon-green { background-color: var(--green); }
+
+.step-card h4 { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+.step-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+/* =========================================
+   LAPORAN TERBARU
+========================================= */
+.laporan-terbaru { 
+    padding: 80px 0 120px; 
+    background-color: var(--bg-page);
+}
+.laporan-terbaru .section-title {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+.laporan-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 24px; 
+}
+.laporan-card { 
+    background: var(--white); 
+    border-radius: 20px; 
+    padding: 24px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); 
+    border: 1px solid var(--border); 
+    display: flex; 
+    flex-direction: column; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+.laporan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+.laporan-card-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 16px; 
+}
+.status { 
+    padding: 6px 12px; 
+    border-radius: 8px; 
+    font-size: 11px; 
+    font-weight: 800; 
+    letter-spacing: 0.5px; 
+    text-transform: uppercase;
+}
+.status.selesai { background-color: #f0fdf4; color: var(--green-dark); }
+.status.diproses { background-color: #fff7ed; color: var(--orange); }
+.status.menunggu { background-color: #f1f5f9; color: var(--text-muted); }
+.status.ditolak { background-color: #fef2f2; color: var(--red); }
+.tanggal { font-size: 12px; color: var(--text-muted); font-weight: 600;}
+
+.laporan-title { font-size: 18px; color: var(--primary); margin-bottom: 10px; line-height: 1.4; }
+.laporan-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; flex-grow: 1;}
+
+.laporan-footer { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-top: 1px solid var(--border); 
+    padding-top: 16px; 
+}
+.reporter { display: flex; align-items: center; gap: 10px; }
+.reporter-avatar { 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    background-color: #f1f5f9; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-size: 12px; 
+    color: var(--primary); 
+}
+.reporter span { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+.laporan-footer i { color: var(--text-muted); font-size: 18px; }
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVE)
+========================================= */
+@media (max-width: 991px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .step-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .prosedur-wrapper { padding: 30px 20px; }
+    .hero-pengaduan { margin-bottom: 16px; }
+    .hero-title { font-size: 38px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .step-grid { grid-template-columns: 1fr; gap: 20px;}
+    .step-card { padding: 10px; }
+}

@@ -1,0 +1,339 @@
+/* ======================================================================
+   FILE: navbaruser.css
+   KETERANGAN:
+   - Desain dashboard bersih dengan Navbar Putih.
+   - Responsif penuh untuk Handphone & Tablet (max-width: 991px).
+   - Navbar tidak akan pernah overflow horizontal.
+   ====================================================================== */
+
+/* ── Reset overflow global ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.dash-navbar {
+    height: 72px;
+    overflow: visible;
+    transition: all 0.3s ease;
+}
+
+.dash-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Gunakan max-width agar konsisten dengan .container halaman */
+    max-width: 1200px;
+    width: 100%;
+    height: 100%;
+    /* Padding kiri-kanan konsisten */
+    padding: 0 20px;
+    margin: 0 auto;
+    /* Kunci: tidak ada min-width, tidak ada overflow */
+    min-width: 0;
+}
+
+/* ── Bagian Logo ── */
+.dash-logo {
+    flex-shrink: 0;
+}
+
+.dash-logo a {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0B132B;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+}
+
+/* ── Menu Navigasi Desktop ── */
+.dash-nav-links {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 28px;
+    /* Izinkan menyusut jika layar sempit */
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dash-nav-links a {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 24px 0;
+    position: relative;
+    transition: color 0.2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+}
+
+.dash-nav-links a:hover,
+.dash-nav-links a.active {
+    color: #0B132B;
+}
+
+/* Garis bawah penanda menu aktif */
+.dash-nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #0AD18B;
+    border-radius: 3px 3px 0 0;
+}
+
+/* ── Pembungkus Aksi Kanan (User + Hamburger) ── */
+.dash-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* KRITIS: flex-shrink: 0 agar tombol aksi TIDAK pernah menyusut/keluar */
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* ── Profil User ── */
+.dash-user-wrapper {
+    position: relative;
+    /* Cegah wrapper ini juga menyusut */
+    flex-shrink: 0;
+}
+
+.dash-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 6px 6px 6px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.dash-user:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.user-avatar-text {
+    background-color: #0B132B;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Avatar tidak boleh menyusut */
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Potong teks jika terlalu panjang */
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.text-muted {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* ── Dropdown Profil User ── */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    width: 200px;
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 1100;
+    border: 1px solid #f1f5f9;
+}
+
+.user-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.dropdown-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    color: #0B132B;
+}
+
+.dropdown-item:hover {
+    background: #f8fafc;
+    color: #0B132B;
+}
+
+.dropdown-item.text-red {
+    color: #dc2626;
+}
+
+.dropdown-item.text-red i {
+    color: #dc2626;
+}
+
+.dropdown-item.text-red:hover {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 6px 0;
+}
+
+/* ── Tombol Hamburger Mobile (Default Sembunyi) ── */
+.dash-mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #0B132B;
+    cursor: pointer;
+    padding: 6px;
+    /* Ukuran tetap, tidak pernah menyusut */
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.dash-mobile-toggle:hover {
+    background: #f1f5f9;
+}
+
+/* ======================================================================
+   SISTEM RESPONSIF (UNTUK HP & TABLET)
+   ====================================================================== */
+@media (max-width: 991px) {
+
+    /* Munculkan tombol hamburger */
+    .dash-mobile-toggle {
+        display: inline-flex;
+    }
+
+    /* Modifikasi Menu Desktop menjadi Dropdown Vertikal untuk HP */
+    .dash-nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 12px 16px 16px;
+        gap: 4px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+        border-top: 1px solid #f1f5f9;
+        z-index: 999;
+        /* Pastikan tidak overflow ke kanan */
+        overflow: hidden;
+    }
+
+    /* Muncul jika diklik (class active) */
+    .dash-nav-links.active {
+        display: flex;
+    }
+
+    .dash-nav-links li {
+        width: 100%;
+    }
+
+    .dash-nav-links a {
+        padding: 12px 16px;
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    /* Penanda menu aktif di HP (Garis bawah dihapus, diganti highlight background) */
+    .dash-nav-links a.active::after {
+        display: none;
+    }
+
+    .dash-nav-links a.active {
+        background-color: #f0fdf9;
+        color: #0B132B;
+        border-left: 4px solid #0AD18B;
+        padding-left: 12px;
+    }
+
+    /* Sembunyikan Nama User agar tidak sempit di layar HP */
+    .dash-user .user-name {
+        display: none;
+    }
+
+    /* Sesuaikan padding tombol user di HP karena teks namanya hilang */
+    .dash-user {
+        padding: 6px;
+        gap: 0;
+    }
+}
+
+/* Layar sangat kecil: pastikan container tidak meluber */
+@media (max-width: 400px) {
+    .dash-nav-container {
+        padding: 0 12px;
+    }
+
+    .dash-logo a {
+        font-size: 20px;
+    }
+
+    .dash-right-actions {
+        gap: 8px;
+    }
+}

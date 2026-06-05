@@ -1,0 +1,389 @@
+/* ============================================================
+   SAWARGA — Admin Login CSS
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary:       #0B132B;
+    --primary-light: #1C2541;
+    --green:         #0AD18B;
+    --green-dark:    #0B8A56;
+    --bg:            #EEF0F5;
+    --white:         #FFFFFF;
+    --text-dark:     #1E293B;
+    --text-muted:    #64748B;
+    --border:        #E2E8F0;
+    --input-bg:      #F8FAFC;
+    --red:           #EF4444;
+    --shadow:        0 20px 60px rgba(11,19,43,0.10);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   TOP NAVBAR
+   ============================================================ */
+.admin-login-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    background-color: var(--bg);
+    z-index: 100;
+}
+
+.navbar-brand {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.navbar-help {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+.navbar-help:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ============================================================
+   MAIN CONTENT — Full-height centered
+   ============================================================ */
+.admin-login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.blob-green {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(10, 209, 139, 0.18) 0%, rgba(10, 209, 139, 0) 70%);
+    top: 25%;
+    left: 18%;
+}
+
+.blob-gray {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(180, 190, 210, 0.30) 0%, rgba(180, 190, 210, 0) 70%);
+    bottom: 20%;
+    right: 16%;
+}
+
+/* ============================================================
+   LOGIN CARD
+   ============================================================ */
+.admin-login-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 44px 48px 36px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Card Header ── */
+.card-logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.card-logo-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--primary);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(11,19,43,0.18);
+}
+
+.card-logo-icon i {
+    font-size: 26px;
+    color: var(--green);
+}
+
+.card-site-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.card-portal-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ── Error Box ── */
+.admin-error-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #DC2626;
+    line-height: 1.5;
+}
+.admin-error-box i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── Form ── */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: #A0AEC0;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.input-toggle {
+    position: absolute;
+    right: 13px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #A0AEC0;
+    font-size: 15px;
+    padding: 4px;
+    transition: color 0.2s;
+    z-index: 2;
+}
+.input-toggle:hover { color: var(--primary); }
+
+.form-input {
+    width: 100%;
+    padding: 12px 44px;
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+.form-input::placeholder { color: #B0BAC9; }
+
+.form-input:focus {
+    border-color: var(--primary);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(11,19,43,0.07);
+}
+
+.form-input.input-error {
+    border-color: var(--red);
+    background-color: #FFF5F5;
+}
+
+/* ── Remember / Forgot row ── */
+.remember-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+.remember-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.forgot-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+.forgot-link:hover { opacity: 0.7; text-decoration: underline; }
+
+/* ── Submit Button ── */
+.btn-login {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(11,19,43,0.18);
+    margin-bottom: 6px;
+}
+
+.btn-login:hover {
+    background-color: var(--primary-light);
+    box-shadow: 0 6px 20px rgba(11,19,43,0.24);
+}
+
+.btn-login:active { transform: scale(0.99); }
+
+.btn-login i { font-size: 14px; }
+
+/* ── Secure badge ── */
+.secure-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.secure-badge i {
+    font-size: 13px;
+    color: var(--green-dark);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.admin-login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 36px;
+    background-color: var(--bg);
+    border-top: 1px solid transparent;
+}
+
+.footer-copyright {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-link {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+.footer-link:hover { color: var(--primary); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 520px) {
+    .admin-login-card {
+        padding: 32px 24px 28px;
+        border-radius: 18px;
+    }
+    .admin-login-navbar { padding: 0 20px; }
+    .admin-login-footer { flex-direction: column; gap: 12px; text-align: center; padding: 16px 20px; }
+    .footer-links { gap: 16px; }
+}

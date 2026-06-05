@@ -1,0 +1,289 @@
+/* ===================================================
+   SAWARGA — Galeri Desa Page CSS
+   =================================================== */
+
+/* ── Variables ── */
+:root {
+    --primary:       #0B132B;
+    --primary-light: #1C2541;
+    --green:         #0AD18B;
+    --bg-page:       #F8FAFC;
+    --white:         #FFFFFF;
+    --text-dark:     #1E293B;
+    --text-muted:    #64748B;
+    --border:        #E2E8F0;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+h1, h2, h3, h4 { font-weight: 700; color: var(--text-dark); }
+a { text-decoration: none; transition: all 0.25s ease; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===================================================
+   PAGE HEADER
+   =================================================== */
+.page-header {
+    background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 100%);
+    padding: 60px 24px 36px;
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 0px;
+}
+.page-title {
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+}
+.page-subtitle {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.75;
+    font-weight: 500;
+}
+
+/* ===================================================
+   GALERI SECTION
+   =================================================== */
+.galeri-section {
+    padding: 24px 0 80px;
+    background-color: var(--bg-page);
+}
+
+/* Section Header — garis hijau vertikal kiri */
+.galeri-header {
+    margin-bottom: 36px;
+}
+.galeri-title-block {
+    border-left: 4px solid var(--green);
+    padding-left: 16px;
+}
+.galeri-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+.galeri-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ===================================================
+   GALLERY GRID — 3 columns × 2 rows
+   =================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+}
+
+/* ── Gallery Card ── */
+.gallery-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 260px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+}
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+/* ── Category Badge — navy, top-left ── */
+.cat-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    z-index: 3;
+    display: inline-block;
+}
+
+/* ── Gradient overlay + title at bottom ── */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 70px 18px 20px;
+    background: linear-gradient(
+        to top,
+        rgba(11, 19, 43, 0.92) 0%,
+        rgba(11, 19, 43, 0.0) 100%
+    );
+    z-index: 2;
+    transition: padding-bottom 0.3s ease;
+}
+.gallery-card:hover .card-overlay {
+    padding-bottom: 26px;
+}
+.card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* ===================================================
+   PAGINATION
+   =================================================== */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+.page-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background-color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.page-btn:hover:not(.active) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.page-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+.page-nav {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.page-dots {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    line-height: 40px;
+}
+
+/* ===================================================
+   FOOTER
+   =================================================== */
+.footer {
+    background-color: var(--bg-page);
+    padding: 80px 0 30px;
+    border-top: 1px solid var(--border);
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1.5fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+.footer-logo { font-size: 24px; font-weight: 800; margin-bottom: 20px; color: var(--primary); }
+.footer-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 30px; line-height: 1.8; }
+.social-links { display: flex; gap: 12px; }
+.social-links a {
+    width: 40px; height: 40px;
+    background-color: var(--white);
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+}
+.social-links a:hover { color: var(--primary); border-color: var(--primary); }
+.footer-links h4, .footer-contact h4, .footer-map h4 {
+    font-size: 16px; margin-bottom: 24px; color: var(--primary); font-weight: 700;
+}
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin-bottom: 16px; }
+.footer-links a { color: var(--text-muted); font-size: 14px; font-weight: 500; }
+.footer-links a:hover { color: var(--primary); }
+.footer-contact ul { list-style: none; padding: 0; }
+.footer-contact ul li {
+    display: flex; gap: 16px;
+    margin-bottom: 20px;
+    color: var(--text-muted); font-size: 14px; line-height: 1.6;
+}
+.footer-contact i { margin-top: 4px; color: var(--text-dark); font-size: 16px; }
+.map-container { width: 100%; height: 140px; border-radius: 12px; overflow: hidden; }
+.map-container img { width: 100%; height: 100%; object-fit: cover; }
+.footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 30px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted); font-weight: 500;
+}
+.footer-system {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; color: var(--green); font-size: 11px; letter-spacing: 1px;
+}
+.footer-system .dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--green); }
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 992px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-title { font-size: 36px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .page-title { font-size: 28px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-card { height: 220px; }
+}
+
+/* ===================================================
+   TAMBAHAN RESPONSIVE & LAYOUTING (DARI BLADE)
+   =================================================== */
+/* Filter tabs */
+.galeri-filter-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; margin-top:8px; }
+.filter-tab { padding:8px 20px; border-radius:50px; border:2px solid #e2e8f0; background:#fff; font-size:.9rem; font-weight:600; cursor:pointer; color:#64748b; transition:all .2s; text-decoration:none; }
+.filter-tab:hover, .filter-tab.active { border-color:var(--primary); background:var(--primary); color:#fff; }
+/* Lightbox */
+.lightbox-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:9999; align-items:center; justify-content:center; padding:20px; }
+.lightbox-overlay.active { display:flex; }
+.lightbox-img { max-width:90vw; max-height:85vh; border-radius:12px; object-fit:contain; }
+.lightbox-close { position:fixed; top:20px; right:24px; color:#fff; font-size:2rem; cursor:pointer; z-index:10000; }
+.lightbox-caption { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); color:#fff; font-weight:600; font-size:1rem; background:rgba(0,0,0,.5); padding:8px 20px; border-radius:50px; white-space:nowrap; }
+/* Empty state */
+.galeri-empty { text-align:center; padding:60px 20px; color:#94a3b8; }
+.galeri-empty i { font-size:3rem; margin-bottom:16px; display:block; }

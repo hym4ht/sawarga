@@ -83,15 +83,22 @@
                     <!-- Password -->
                     <div class="form-group">
                         <label class="form-label form-label-upper" for="password">PASSWORD</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            class="form-input flat-input"
-                            placeholder="Min. 8 karakter (huruf & angka)"
-                            minlength="8"
-                            required
-                            oninput="checkPasswordStrength(this)">
+                        <div style="position:relative; display:flex; align-items:center;">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input flat-input"
+                                style="padding-right: 46px; width:100%;"
+                                placeholder="Min. 8 karakter (huruf & angka)"
+                                minlength="8"
+                                required
+                                oninput="checkPasswordStrength(this)">
+                            <button type="button" onclick="togglePasswordRegister('password', 'eyePass')"
+                                style="position:absolute; right:14px; background:none; border:none; cursor:pointer; color:#94a3b8; font-size:16px; padding:4px; line-height:1; flex-shrink:0;">
+                                <i class="fa-regular fa-eye" id="eyePass"></i>
+                            </button>
+                        </div>
                         <!-- Strength bar -->
                         <div class="strength-bar" style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
                             <div class="strength-fill" id="strengthFill" style="height: 100%; width: 0%; background: #EF4444; transition: all 0.3s ease;"></div>
@@ -105,13 +112,20 @@
                     <!-- Konfirmasi Password -->
                     <div class="form-group">
                         <label class="form-label form-label-upper" for="konfirmasi">KONFIRMASI PASSWORD</label>
-                        <input
-                            type="password"
-                            id="konfirmasi"
-                            name="password_confirmation"
-                            class="form-input flat-input"
-                            placeholder="Ulangi password"
-                            required>
+                        <div style="position:relative; display:flex; align-items:center;">
+                            <input
+                                type="password"
+                                id="konfirmasi"
+                                name="password_confirmation"
+                                class="form-input flat-input"
+                                style="padding-right: 46px; width:100%;"
+                                placeholder="Ulangi password"
+                                required>
+                            <button type="button" onclick="togglePasswordRegister('konfirmasi', 'eyeKonfirmasi')"
+                                style="position:absolute; right:14px; background:none; border:none; cursor:pointer; color:#94a3b8; font-size:16px; padding:4px; line-height:1; flex-shrink:0;">
+                                <i class="fa-regular fa-eye" id="eyeKonfirmasi"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Submit -->
@@ -132,6 +146,18 @@
     </div>
 
 <script>
+    function togglePasswordRegister(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon  = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
     function checkPasswordStrength(input) {
         var val  = input.value;
         var fill = document.getElementById('strengthFill');

@@ -119,14 +119,14 @@
 
                 {{-- Table --}}
                 <div class="table-responsive">
-                    <table class="data-table">
+                    <table class="data-table w-full" style="min-width: 680px;">
                         <colgroup>
-                            <col style="width:8%">
+                            <col style="width:6%">
+                            <col style="width:15%">
+                            <col style="width:32%">
+                            <col style="width:16%">
                             <col style="width:17%">
-                            <col style="width:30%">
-                            <col style="width:15%">
-                            <col style="width:15%">
-                            <col style="width:15%">
+                            <col style="width:14%">
                         </colgroup>
                         <thead>
                             <tr>
@@ -170,11 +170,9 @@
                                     </td>
                                     <td class="col-status text-center">
                                         @if($product->status == 'disetujui')
-                                            <span class="status status-success"><i class="fa-solid fa-circle"></i>
-                                                Terverifikasi</span>
+                                            <span class="status status-success"><i class="fa-solid fa-circle"></i> Terverifikasi</span>
                                         @elseif($product->status == 'menunggu')
-                                            <span class="status status-warning"><i class="fa-solid fa-circle"></i>
-                                                Menunggu</span>
+                                            <span class="status status-warning"><i class="fa-solid fa-circle"></i> Menunggu</span>
                                         @else
                                             <span class="status status-danger"><i class="fa-solid fa-circle"></i> Ditolak</span>
                                         @endif

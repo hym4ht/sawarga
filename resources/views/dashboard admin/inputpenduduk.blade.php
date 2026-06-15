@@ -94,7 +94,18 @@
                     <div class="form-group full-width">
                         <label class="form-label">STATUS HUBUNGAN KELUARGA</label>
                         <select class="form-select" name="status_keluarga">
-                            @foreach(['Kepala Keluarga','Suami','Istri','Anak','Orang Tua','Mertua','Cucu','Lainnya'] as $sk)
+                            @foreach([
+                                'Kepala Keluarga',
+                                'Suami',
+                                'Istri',
+                                'Anak',
+                                'Menantu',
+                                'Cucu',
+                                'Orang Tua',
+                                'Mertua',
+                                'Famili Lain',
+                                'Lainnya'
+                            ] as $sk)
                             <option value="{{ $sk }}"
                                 {{ old('status_keluarga', $penduduk->status_keluarga ?? '') === $sk ? 'selected' : '' }}>
                                 {{ $sk }}
@@ -145,7 +156,18 @@
                     <div class="form-group">
                         <label class="form-label">PENDIDIKAN TERAKHIR</label>
                         <select class="form-select" name="pendidikan">
-                            @foreach(['Tidak Sekolah','SD / Sederajat','SMP / Sederajat','SMA / Sederajat','D3','S1','S2','S3'] as $pd)
+                            @foreach([
+                                'TIDAK / BELUM SEKOLAH',
+                                'BELUM TAMAT SD / SEDERAJAT',
+                                'TAMAT SD / SEDERAJAT',
+                                'SLTP / SEDERAJAT',
+                                'SLTA / SEDERAJAT',
+                                'DIPLOMA I / II',
+                                'AKADEMI / DIPLOMA III / S.MUDA',
+                                'DIPLOMA IV / STRATA I',
+                                'STRATA II',
+                                'STRATA III'
+                            ] as $pd)
                             <option value="{{ $pd }}"
                                 {{ old('pendidikan', $penduduk->pendidikan ?? '') === $pd ? 'selected' : '' }}>
                                 {{ $pd }}

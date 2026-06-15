@@ -135,7 +135,7 @@
         @if(is_array($dataCustomAdmin) && count($dataCustomAdmin) > 0)
         <div class="dsa-card">
             <div class="dsa-card-header">
-                <h2 class="dsa-card-title">PARAMETER KHUSUS PENGAJUAN</h2>
+                <h2 class="dsa-card-title">PERSYARATAN KHUSUS PENGAJUAN</h2>
             </div>
             <div class="dsa-card-body">
                 @foreach($dataCustomAdmin as $key => $val)
@@ -179,7 +179,7 @@
                 </div>
                 <div class="dsa-info-row">
                     <div class="dsa-info-label">ALAMAT DOMISILI</div>
-                    <div class="dsa-info-value">{{ $penduduk->alamat ?? '-' }}{{ $penduduk->rt ? ', RT '.$penduduk->rt.'/RW '.$penduduk->rw.', Desa '.($penduduk->desa ?? '') : '' }}</div>
+                    <div class="dsa-info-value">{{ $penduduk->alamat ?? '-' }}{{ ($penduduk && $penduduk->rt) ? ', RT '.$penduduk->rt.'/RW '.$penduduk->rw.', Desa '.($penduduk->desa ?? '') : '' }}</div>
                 </div>
             </div>
         </div>

@@ -84,7 +84,7 @@ File : website/component/footer.blade.php--}}
 
         {{-- Baris Bawah: Copyright & System Status --}}
         <div class="footer-bottom">
-            <p>© {{ date('Y') }} SAWARGA Digital Commons. Melayani dengan integritas.</p>
+            <p>© {{ date('Y') }} SAWARGA X Universitas Harkat Negeri. Melayani dengan integritas.</p>
             <div class="footer-system">
                 <span class="dot-pulse"></span> SYSTEM OPERATIONAL
             </div>

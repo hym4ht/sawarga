@@ -33,7 +33,7 @@
             {{-- Dropdown Profil User --}}
             <div class="dash-user-wrapper">
                 <div class="dash-user" onclick="toggleUserDropdown(event)">
-                    <div class="user-name">{{ Auth::user()->name ?? 'Budi Santoso' }}</div>
+                    <div class="user-name">{{ explode(' ', Auth::user()->name ?? 'Budi Santoso')[0] }}</div>
                     <div class="user-avatar-text">{{ strtoupper(substr(Auth::user()->name ?? 'User', 0, 1)) }}</div>
                 </div>
                 <div class="user-dropdown" id="userDropdown">

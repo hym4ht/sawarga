@@ -18,13 +18,6 @@
     </div>
 </div>
 
-{{-- Flash --}}
-@if(session('success'))
-    <div class="alert-success-bar mb-3">
-        <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
-    </div>
-@endif
-
 {{-- Filter Bar --}}
 <form method="GET" action="{{ route('admin.pengaduan') }}" class="dp-filter-card flex flex-col md:flex-row flex-wrap items-center gap-3">
     {{-- Search --}}
@@ -113,7 +106,7 @@
                 <select name="tahun_bulan_ekspor" class="filter-select export-select-sm flex-1">
                     @for($y = date('Y'); $y >= date('Y') - 5; $y--)
                         <option value="{{ $y }}" {{ $y == date('Y') ? 'selected' : '' }}>{{ $y }}</option>
-                    @endfor
+                    @endfor@
                 </select>
             </div>
         </div>

@@ -45,7 +45,7 @@
                             onmouseover="this.style.boxShadow='0 6px 16px rgba(15,23,42,0.1)'"
                             onmouseout="this.style.boxShadow='0 4px 12px rgba(15,23,42,0.05)'">
                             <span
-                                style="font-weight: 700; font-size: 14px; color: #0f172a;">{{ session('admin_name', 'Admin') }}</span>
+                                style="font-weight: 700; font-size: 14px; color: #0f172a;">{{ explode(' ', session('admin_name', 'Admin'))[0] }}</span>
                             <div class="header-avatar"
                                 style="margin: 0; border: none; width: 36px; height: 36px; border-radius: 50%; background-color: #0f172a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">
                                 {{ strtoupper(substr(session('admin_name', 'Admin'), 0, 1)) }}

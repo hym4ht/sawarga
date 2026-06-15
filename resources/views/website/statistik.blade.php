@@ -75,11 +75,17 @@
                         <div class="donut-chart" style="--laki: {{ $pctLaki }}" 
                              data-laki="{{ $pctLaki }}" 
                              data-perempuan="{{ $pctPerempuan }}"
+                             onclick="handleDonutClick(event)"
                              onmousemove="handleDonutHover(event)" 
-                             onmouseleave="hideTooltip()">
-                            <div class="donut-center">
-                                <h3>{{ $pctLaki }}%</h3>
-                                <span>LAKI-LAKI</span>
+                             onmouseleave="resetDonutCenter(event)" id="donutChart">
+                            <div class="donut-center" id="donutCenter">
+                                @if($laki >= $perempuan)
+                                    <h3 id="donutPct">{{ $pctLaki }}%</h3>
+                                    <span id="donutLabel">LAKI-LAKI</span>
+                                @else
+                                    <h3 id="donutPct">{{ $pctPerempuan }}%</h3>
+                                    <span id="donutLabel">PEREMPUAN</span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -104,7 +110,7 @@
                         @endphp
                         @foreach($usiaLabels as $key => $label)
                         @php $jumlah = $usia[$key]; $pct = $maxUsia > 0 ? round($jumlah / $maxUsia * 100) : 0; @endphp
-                        <div class="hbar-group" onmouseenter="showTooltip(event, '{{ $label }}: {{ number_format($jumlah) }} Jiwa')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+                        <div class="hbar-group" onclick="toggleTooltip(event, '{{ $label }}: {{ number_format($jumlah) }} Jiwa')" onmouseenter="showTooltip(event, '{{ $label }}: {{ number_format($jumlah) }} Jiwa')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
                             <div class="hbar-label">
                                 <span>{{ $label }}</span>
                                 <span>{{ number_format($jumlah) }} Jiwa</span>
@@ -131,9 +137,9 @@
                             $pct = $maxPendidikan > 0 ? round($pd->jumlah / $maxPendidikan * 100) : 0; 
                             $pctVal = $total > 0 ? round($pd->jumlah / $total * 100, 1) : 0;
                         @endphp
-                        <div class="bar-group" onmouseenter="showTooltip(event, '{{ $pd->pendidikan }}: {{ number_format($pd->jumlah) }} Jiwa ({{ $pctVal }}%)')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+                        <div class="bar-group" onclick="toggleTooltip(event, '{{ $pd->pendidikan }}: {{ number_format($pd->jumlah) }} Jiwa ({{ $pctVal }}%)')" onmouseenter="showTooltip(event, '{{ $pd->pendidikan }}: {{ number_format($pd->jumlah) }} Jiwa ({{ $pctVal }}%)')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
                             <div class="bar" style="height: {{ max($pct, 5) }}%;"></div>
-                            <span class="bar-label">{{ Str::limit($pd->pendidikan, 10) }}</span>
+                            <span class="bar-label">{{ Str::limit($pd->pendidikan, 35) }}</span>
                         </div>
                         @endforeach
                     </div>
@@ -173,7 +179,7 @@
                 <div class="horizontal-bars">
                     @foreach($agama as $ag)
                     @php $pct = $totalAgama > 0 ? round($ag->jumlah / $totalAgama * 100) : 0; @endphp
-                    <div class="hbar-group" onmouseenter="showTooltip(event, '{{ $ag->agama }}: {{ number_format($ag->jumlah) }} Jiwa ({{ $pct }}%)')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+                    <div class="hbar-group" onclick="toggleTooltip(event, '{{ $ag->agama }}: {{ number_format($ag->jumlah) }} Jiwa ({{ $pct }}%)')" onmouseenter="showTooltip(event, '{{ $ag->agama }}: {{ number_format($ag->jumlah) }} Jiwa ({{ $pct }}%)')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
                         <div class="hbar-label">
                             <span>{{ $ag->agama }}</span>
                             <span>{{ number_format($ag->jumlah) }} Jiwa ({{ $pct }}%)</span>
@@ -241,21 +247,51 @@
 
     <script>
     const tooltip = document.getElementById('statTooltip');
+    let activeTooltipTarget = null;
     
     function showTooltip(event, text) {
+        if (event.type === 'touchstart') return;
+        if (activeTooltipTarget && activeTooltipTarget !== event.currentTarget) return;
         tooltip.textContent = text;
         tooltip.classList.add('active');
         moveTooltip(event);
     }
 
-    function moveTooltip(event) {
-        tooltip.style.left = event.pageX + 'px';
-        tooltip.style.top = event.pageY + 'px';
+    function toggleTooltip(event, text) {
+        event.stopPropagation();
+        if (activeTooltipTarget === event.currentTarget) {
+            hideTooltip(true);
+            activeTooltipTarget = null;
+        } else {
+            activeTooltipTarget = event.currentTarget;
+            tooltip.textContent = text;
+            tooltip.classList.add('active');
+            
+            const rect = event.currentTarget.getBoundingClientRect();
+            tooltip.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
+            tooltip.style.top = (rect.top + window.scrollY) + 'px';
+        }
     }
 
-    function hideTooltip() {
+    function moveTooltip(event) {
+        if (activeTooltipTarget) return;
+        if (event.pageX && event.pageY) {
+            tooltip.style.left = event.pageX + 'px';
+            tooltip.style.top = event.pageY + 'px';
+        }
+    }
+
+    function hideTooltip(force = false) {
+        if (activeTooltipTarget && !force) return;
         tooltip.classList.remove('active');
     }
+
+    document.addEventListener('click', function() {
+        if (activeTooltipTarget) {
+            hideTooltip(true);
+            activeTooltipTarget = null;
+        }
+    });
 
     function handleDonutHover(event) {
         const rect = event.currentTarget.getBoundingClientRect();
@@ -272,14 +308,56 @@
         const pctLaki = parseFloat(event.currentTarget.getAttribute('data-laki'));
         const pctPerempuan = parseFloat(event.currentTarget.getAttribute('data-perempuan'));
         
+        const donutPct   = document.getElementById('donutPct');
+        const donutLabel = document.getElementById('donutLabel');
+
         let tooltipText = '';
         if (pct <= pctLaki) {
             tooltipText = `${pctLaki}% Laki-laki`;
+            if (donutPct) donutPct.textContent = pctLaki + '%';
+            if (donutLabel) donutLabel.textContent = 'LAKI-LAKI';
         } else {
             tooltipText = `${pctPerempuan}% Perempuan`;
+            if (donutPct) donutPct.textContent = pctPerempuan + '%';
+            if (donutLabel) donutLabel.textContent = 'PEREMPUAN';
         }
         
         showTooltip(event, tooltipText);
+    }
+
+    function handleDonutClick(event) {
+        event.stopPropagation();
+        
+        // Hide if already active
+        if (activeTooltipTarget === event.currentTarget) {
+            hideTooltip(true);
+            activeTooltipTarget = null;
+            return;
+        }
+        
+        activeTooltipTarget = event.currentTarget;
+        handleDonutHover(event);
+        
+        // Ensure tooltip stays active
+        tooltip.classList.add('active');
+        const rect = event.currentTarget.getBoundingClientRect();
+        tooltip.style.left = event.pageX ? event.pageX + 'px' : (rect.left + rect.width / 2 + window.scrollX) + 'px';
+        tooltip.style.top = event.pageY ? event.pageY + 'px' : (rect.top + window.scrollY) + 'px';
+    }
+
+    function resetDonutCenter(event) {
+        hideTooltip();
+        const pctLaki      = parseFloat(event.currentTarget.getAttribute('data-laki'));
+        const pctPerempuan = parseFloat(event.currentTarget.getAttribute('data-perempuan'));
+        const donutPct     = document.getElementById('donutPct');
+        const donutLabel   = document.getElementById('donutLabel');
+        if (pctLaki >= pctPerempuan) {
+            if (donutPct)   donutPct.textContent   = pctLaki + '%';
+            if (donutLabel) donutLabel.textContent = 'LAKI-LAKI';
+        } else {
+            if (donutPct)   donutPct.textContent   = pctPerempuan + '%';
+            if (donutLabel) donutLabel.textContent = 'PEREMPUAN';
+        }
     }
     </script>
 </body>

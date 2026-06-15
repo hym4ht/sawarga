@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -147,19 +147,35 @@
                 <div class="unit-list" style="max-height: 400px; overflow-y: auto;">
                     <h3>Daftar Unit Posyandu</h3>
                     @foreach($units as $u)
+                        @php
+                            // Cek apakah unit ini punya jadwal yang sedang berjalan hari ini
+                            $jadwalAktif = collect($jadwals)->where('unit_posyandu_id', $u->id)->where('status_class', 'status-berjalan')->first();
+                            $statusColor = $jadwalAktif ? '#0AD18B' : '#94a3b8'; // Hijau jika buka, Abu-abu jika tutup
+                            $statusText = $jadwalAktif ? 'Buka Hari Ini' : 'Tutup';
+                        @endphp
                         <div class="unit-item unit-item-clickable" data-lat="{{ $u->latitude }}"
                             data-lng="{{ $u->longitude }}" data-name="{{ $u->nama_unit }}"
                             onclick="focusMap({{ $u->latitude }}, {{ $u->longitude }}, '{{ addslashes($u->nama_unit) }}')">
-                            <div class="unit-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            
+                            <div class="unit-icon" style="background: {{ $jadwalAktif ? '#d1fae5' : '#f1f5f9' }}; color: {{ $statusColor }}; border: 1px solid {{ $jadwalAktif ? '#a7f3d0' : '#e2e8f0' }};">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            
                             <div class="unit-info">
-                                <strong>{{ $u->nama_unit }}</strong>
-                                <span>{{ $u->alamat_lengkap }}</span>
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                    <strong>{{ $u->nama_unit }}</strong>
+                                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; background: {{ $jadwalAktif ? '#d1fae5' : '#f1f5f9' }}; color: {{ $statusColor }}; border: 1px solid {{ $jadwalAktif ? '#a7f3d0' : '#e2e8f0' }}; white-space: nowrap;">
+                                        {{ $statusText }}
+                                    </span>
+                                </div>
+                                <span style="display: block; margin-top: 4px;">{{ $u->alamat_lengkap }}</span>
                                 @if($u->keterangan)
                                     <small
                                         style="color: var(--text-muted); font-style: italic; display: block; margin-top: 4px;">
                                         {{ $u->keterangan }}
                                     </small>
                                 @endif
+
                             </div>
                         </div>
                     @endforeach
@@ -215,13 +231,18 @@
             @foreach($units as $u)
                 @if($u->latitude && $u->longitude)
                     (function () {
+                        @php
+                            $isBuka = collect($jadwals)->where('unit_posyandu_id', $u->id)->where('status_class', 'status-berjalan')->first();
+                            $statusHtml = $isBuka ? "<span style='color:#0AD18B;font-weight:700;'>Buka Hari Ini</span><br>" : "<span style='color:#94a3b8;font-weight:600;'>Tutup</span><br>";
+                        @endphp
                         var marker = L.marker([{{ $u->latitude }}, {{ $u->longitude }}], { icon: customIcon }).addTo(map);
                         marker.bindPopup(
                             "<b>{{ $u->nama_unit }}</b><br>" +
-                            "{{ $u->alamat_lengkap }}<br>" +
+                            "{!! $statusHtml !!}" +
+                            "<span style='font-size: 12px;'>{{ $u->alamat_lengkap }}</span><br>" +
                             "<a href='https://www.google.com/maps?q={{ $u->latitude }},{{ $u->longitude }}' " +
-                            "target='_blank' style='color:#0AD18B;font-weight:700;margin-top:5px;display:inline-block;'>" +
-                            "<i class='fa-solid fa-map-location-dot'></i> Buka di Google Maps</a>"
+                            "target='_blank' style='color:#0AD18B;font-weight:700;margin-top:8px;display:inline-block; font-size: 13px;'>" +
+                            "<i class='fa-solid fa-map-location-dot'></i> Petunjuk Arah</a>"
                         );
                         markersMap[{{ $u->id }}] = marker;
                         bounds.push([{{ $u->latitude }}, {{ $u->longitude }}]);

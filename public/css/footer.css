@@ -220,14 +220,16 @@
         gap: 10px;
     }
 
-    /* Contact list: tetap flex-row per item */
+    /* Contact list: sentralisasi pada mobile agar rapi saat teks panjang */
     .footer-contact ul li {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 8px;
-        text-align: left;
+        display: block;
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    .footer-contact ul li i {
+        margin-right: 6px;
+        display: inline-block;
     }
 
     .footer-bottom {

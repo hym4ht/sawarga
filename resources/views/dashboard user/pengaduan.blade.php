@@ -231,13 +231,13 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="data-table">
+                        <table class="data-table w-full" style="min-width: 680px;">
                             <colgroup>
-                                <col style="width:14%">
-                                <col style="width:14%">
-                                <col style="width:30%">
-                                <col style="width:14%">
-                                <col style="width:14%">
+                                <col style="width:13%">
+                                <col style="width:13%">
+                                <col style="width:28%">
+                                <col style="width:16%">
+                                <col style="width:16%">
                                 <col style="width:14%">
                             </colgroup>
                             <thead>

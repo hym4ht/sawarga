@@ -166,17 +166,17 @@
                 </div>
             </div>{{-- end section 4 --}}
 
-        </form>{{-- close form, button ada di luar --}}
+        </form>{{-- close form --}}
+
+        {{-- Tombol persis di bawah form card --}}
+        <div class="form-actions-outer">
+            <a href="{{ url('/user/umkm') }}" class="btn-batal-white">Batal</a>
+            <button type="submit" form="produkForm" class="btn-solid">
+                {{ isset($product) ? 'Simpan Perubahan' : 'Simpan Produk' }}
+            </button>
+        </div>
 
     </main>
-
-    {{-- Tombol di luar main container --}}
-    <div class="form-actions-outer max-w-[900px] mx-auto px-4 sm:px-5 pb-10">
-        <a href="{{ url('/user/umkm') }}" class="btn-batal-white">Batal</a>
-        <button type="submit" form="{{ isset($product) ? 'produkForm' : 'produkForm' }}" class="btn-solid">
-            {{ isset($product) ? 'Simpan Perubahan' : 'Simpan Produk' }}
-        </button>
-    </div>
 
 
 <script>

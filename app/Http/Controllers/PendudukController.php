@@ -378,18 +378,26 @@ class PendudukController extends Controller
         foreach ($rawPendidikan as $pd) {
             $label = trim($pd->pendidikan);
             $upperLabel = strtoupper($label);
-            if (str_contains($upperLabel, 'SMA') || str_contains($upperLabel, 'SMK') || str_contains($upperLabel, 'SLTA') || (str_contains($upperLabel, 'SEDERAJAT') && (str_contains($upperLabel, 'ATAS') || str_contains($upperLabel, 'SMA')))) {
-                $cleanLabel = 'SMA/Sederajat';
+            if (str_contains($upperLabel, 'TIDAK') || str_contains($upperLabel, 'BELUM SEKOLAH')) {
+                $cleanLabel = 'TIDAK / BELUM SEKOLAH';
+            } elseif (str_contains($upperLabel, 'BELUM TAMAT SD') || str_contains($upperLabel, 'BELUM TAMAT SEKOLAH DASAR')) {
+                $cleanLabel = 'BELUM TAMAT SD / SEDERAJAT';
+            } elseif (str_contains($upperLabel, 'TAMAT SD') || str_contains($upperLabel, 'SEKOLAH DASAR') || str_contains($upperLabel, 'SD / SEDERAJAT')) {
+                $cleanLabel = 'TAMAT SD / SEDERAJAT';
             } elseif (str_contains($upperLabel, 'SMP') || str_contains($upperLabel, 'SLTP') || str_contains($upperLabel, 'MENENGAH PERTAMA')) {
-                $cleanLabel = 'SMP/Sederajat';
-            } elseif (str_contains($upperLabel, 'SD') || str_contains($upperLabel, 'SEKOLAH DASAR') || str_contains($upperLabel, 'MENENGAH KEBAWAH')) {
-                $cleanLabel = 'SD/Sederajat';
-            } elseif (str_contains($upperLabel, 'D3') || str_contains($upperLabel, 'DIPLOMA') || str_contains($upperLabel, 'D4') || str_contains($upperLabel, 'D1') || str_contains($upperLabel, 'D2')) {
-                $cleanLabel = 'Diploma';
-            } elseif (str_contains($upperLabel, 'S1') || str_contains($upperLabel, 'SARJANA') || $upperLabel === 'STRATA 1') {
-                $cleanLabel = 'S1/Sarjana';
-            } elseif (str_contains($upperLabel, 'S2') || str_contains($upperLabel, 'S3') || str_contains($upperLabel, 'PASCA')) {
-                $cleanLabel = 'Pascasarjana';
+                $cleanLabel = 'SLTP / SEDERAJAT';
+            } elseif (str_contains($upperLabel, 'SMA') || str_contains($upperLabel, 'SMK') || str_contains($upperLabel, 'SLTA') || (str_contains($upperLabel, 'SEDERAJAT') && (str_contains($upperLabel, 'ATAS') || str_contains($upperLabel, 'SMA')))) {
+                $cleanLabel = 'SLTA / SEDERAJAT';
+            } elseif (str_contains($upperLabel, 'D1') || str_contains($upperLabel, 'D2') || str_contains($upperLabel, 'DIPLOMA I / II')) {
+                $cleanLabel = 'DIPLOMA I / II';
+            } elseif (str_contains($upperLabel, 'D3') || str_contains($upperLabel, 'DIPLOMA III') || str_contains($upperLabel, 'AKADEMI') || str_contains($upperLabel, 'S.MUDA')) {
+                $cleanLabel = 'AKADEMI / DIPLOMA III / S.MUDA';
+            } elseif (str_contains($upperLabel, 'S1') || str_contains($upperLabel, 'STRATA I') || str_contains($upperLabel, 'D4') || str_contains($upperLabel, 'DIPLOMA IV') || str_contains($upperLabel, 'SARJANA')) {
+                $cleanLabel = 'DIPLOMA IV / STRATA I';
+            } elseif (str_contains($upperLabel, 'S2') || str_contains($upperLabel, 'STRATA II')) {
+                $cleanLabel = 'STRATA II';
+            } elseif (str_contains($upperLabel, 'S3') || str_contains($upperLabel, 'STRATA III')) {
+                $cleanLabel = 'STRATA III';
             } else {
                 $cleanLabel = $label ?: 'Lainnya';
             }
@@ -456,15 +464,8 @@ class PendudukController extends Controller
 
         $request->validate([
             'email'             => 'required|email|unique:users,email,' . $user->id,
-            'agama'             => 'required|string',
-            'pekerjaan'         => 'required|string|max:100',
-            'pendidikan'        => 'required|string',
-            'status_perkawinan' => 'required|string',
             'no_hp'             => 'nullable|string|max:20',
             'golongan_darah'    => 'nullable|string|max:10',
-            'alamat'            => 'nullable|string|max:255',
-            'rt'                => 'nullable|string|max:10',
-            'rw'                => 'nullable|string|max:10',
         ]);
 
         // Update email di tabel users
@@ -473,15 +474,8 @@ class PendudukController extends Controller
         // Update profil di tabel penduduks
         if ($penduduk) {
             $penduduk->update($request->only([
-                'agama',
-                'pekerjaan',
-                'pendidikan',
-                'status_perkawinan',
                 'no_hp',
                 'golongan_darah',
-                'alamat',
-                'rt',
-                'rw',
             ]));
         }
 

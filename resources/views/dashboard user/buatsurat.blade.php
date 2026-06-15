@@ -170,7 +170,7 @@
                     <!-- Parameter Custom Section (Dynamic) -->
                     <div class="form-card" id="customParamSection" style="display:none;">
                         <div class="card-title-row">
-                            <h3 class="card-title"><i class="fa-solid fa-list-check"></i> Parameter Khusus Layanan Ini
+                            <h3 class="card-title">Persyaratan Khusus Layanan Ini
                             </h3>
                         </div>
                         <div id="customParamContainer"></div>
@@ -230,13 +230,13 @@
 
                     let inputHtml = '';
                     if (param.tipe === 'textarea') {
-                        inputHtml = `<textarea name="${param.key}" class="custom-textarea" ${isRequired}></textarea>`;
+                        inputHtml = `<textarea name="${param.key}" class="custom-textarea" placeholder="Isi ${param.label}" ${isRequired}></textarea>`;
                     } else if (param.tipe === 'number') {
-                        inputHtml = `<input type="number" name="${param.key}" class="custom-select w-100" style="padding:0.75rem; border:1px solid #e5e7eb; border-radius:8px;" ${isRequired}>`;
+                        inputHtml = `<input type="number" name="${param.key}" class="custom-field-input" placeholder="Masukkan angka" ${isRequired}>`;
                     } else if (param.tipe === 'date') {
-                        inputHtml = `<input type="date" name="${param.key}" class="custom-select w-100" style="padding:0.75rem; border:1px solid #e5e7eb; border-radius:8px;" ${isRequired}>`;
+                        inputHtml = `<input type="date" name="${param.key}" class="custom-field-input" ${isRequired}>`;
                     } else {
-                        inputHtml = `<input type="text" name="${param.key}" class="custom-select w-100" style="padding:0.75rem; border:1px solid #e5e7eb; border-radius:8px;" ${isRequired}>`;
+                        inputHtml = `<input type="text" name="${param.key}" class="custom-field-input" placeholder="Isi ${param.label}" ${isRequired}>`;
                     }
 
                     customParamContainer.innerHTML += `
@@ -259,7 +259,7 @@
                     <div class="target-box">
                         <label class="form-label">Upload ${dok}</label>
                         <div class="upload-box" style="position:relative;">
-                            <input type="file" name="${dokKey}" required style="position:absolute; top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" onchange="this.nextElementSibling.nextElementSibling.innerText = this.files[0].name">
+                            <input type="file" name="${dokKey}" required style="position:absolute; top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" onchange="this.nextElementSibling.nextElementSibling.innerText = this.files[0].name; if(typeof refreshBadges === 'function') refreshBadges();">
                             <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                             <span class="upload-title">Klik atau seret file</span>
                         </div>
@@ -319,9 +319,18 @@
 
             function setActiveStep(index) {
                 stepItems.forEach((el, i) => {
-                    el.classList.toggle('active', i === index);
-                    // step sebelumnya ditandai "done" HANYA jika validasinya terpenuhi
-                    el.classList.toggle('done', i < index && isStepDone(i));
+                    const done = isStepDone(i);
+                    if (done) {
+                        // Jika step sudah selesai, selalu tampilkan done (centang) — termasuk step yang sedang aktif
+                        el.classList.add('done');
+                        el.classList.remove('active');
+                    } else if (i === index) {
+                        // Step yang sedang scroll — aktif (tapi belum done)
+                        el.classList.add('active');
+                        el.classList.remove('done');
+                    } else {
+                        el.classList.remove('active', 'done');
+                    }
                 });
             }
 
@@ -385,10 +394,14 @@
                     const card4 = document.getElementById('card-4');
                     if (card4) {
                         card4.querySelectorAll('input[type="file"]').forEach(input => {
+                            input.removeEventListener('change', refreshBadges);
                             input.addEventListener('change', refreshBadges);
                         });
                     }
-                }, 100);
+
+                    // Langsung trigger refresh badge setelah update
+                    refreshBadges();
+                }, 150);
             };
 
             // Listener textarea keperluan — realtime badge update

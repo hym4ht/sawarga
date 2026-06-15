@@ -75,8 +75,7 @@
                 </div>
 
                 <div class="map-preview" id="mapPreview"></div>
-                <div class="map-label">LIVE PREVIEW AREA<br>Map viewport scaled to 100% width</div>
-
+               
                 <button type="submit" class="btn-save mt-4">Simpan</button>
             </div>
         </div>

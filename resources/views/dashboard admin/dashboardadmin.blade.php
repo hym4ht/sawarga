@@ -55,7 +55,7 @@
             </div>
             <div class="stat-value">{{ number_format($wargaAktif, 0, ',', '.') }}</div>
             <div class="stat-label">Warga Hari Ini</div>
-            <a href="{{ route('admin.penduduk') }}" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+            <a href="{{ route('admin.penduduk') }}?status=aktif" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
         </div>
 
         {{-- Card 4: Aduan --}}
@@ -66,7 +66,7 @@
             </div>
             <div class="stat-value">{{ number_format($aduanMasuk, 0, ',', '.') }}</div>
             <div class="stat-label">Aduan Masuk</div>
-            <a href="{{ route('admin.pengaduan') }}" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+            <a href="{{ route('admin.pengaduan') }}?status=menunggu" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
         </div>
 
         {{-- Card 5: Produk UMKM --}}
@@ -77,7 +77,7 @@
             </div>
             <div class="stat-value">{{ number_format($produkUmkm, 0, ',', '.') }}</div>
             <div class="stat-label">Produk UMKM</div>
-            <a href="{{ route('admin.umkm') }}" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+            <a href="{{ route('admin.umkm') }}?status=menunggu" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
         </div>
 
         {{-- Card 6: Surat Pending --}}
@@ -88,7 +88,7 @@
             </div>
             <div class="stat-value">{{ number_format($suratPending, 0, ',', '.') }}</div>
             <div class="stat-label">Surat Pending</div>
-            <a href="{{ route('admin.datasurat') }}" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+            <a href="{{ route('admin.datasurat') }}?status=Menunggu" class="stat-link">LIHAT DETAIL <i class="fa-solid fa-arrow-right fa-xs"></i></a>
         </div>
 
     </div>

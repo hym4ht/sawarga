@@ -81,14 +81,14 @@
                 {{-- Avatar Profil (selalu tampil di kanan, di samping hamburger) --}}
                 <div class="profile-wrapper" id="profileWrapper">
                     <button class="profile-trigger" id="profileTrigger" onclick="toggleProfileDropdown(event)" aria-label="Menu Profil">
-                        <span class="profile-name">{{ Auth::user()->name }}</span>
+                        <span class="profile-name">{{ explode(' ', Auth::user()->name)[0] }}</span>
                         <div class="profile-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
                     </button>
 
                     <div class="profile-dropdown" id="profileDropdown">
                         <div class="profile-dropdown-header">
                             <span class="pd-greeting">Selamat datang,</span>
-                            <strong class="pd-name">{{ Auth::user()->name }}</strong>
+                            <strong class="pd-name">{{ Auth::user()->name }}</strong>{{-- nama lengkap di dropdown header --}}
                         </div>
                         <div class="profile-dropdown-divider"></div>
 

@@ -24,13 +24,13 @@
         <div class="profile-container">
             <!-- Hero Banner -->
             <div class="profile-hero-banner">
+                <div class="hero-avatar">
+                    <div class="avatar-circle">{{ strtoupper(substr($penduduk->nama ?? Auth::user()->name ?? 'User', 0, 1)) }}</div>
+                </div>
+
                 <div class="hero-info">
                     <h2>{{ $penduduk->nama ?? $user->name }}</h2>
                     <p>{{ $user->email }}</p>
-                </div>
-                
-                <div class="hero-avatar">
-                    <div class="avatar-circle">{{ strtoupper(substr($penduduk->nama ?? Auth::user()->name ?? 'User', 0, 1)) }}</div>
                 </div>
             </div>
 
@@ -77,6 +77,16 @@
                 <form action="{{ route('user.profile.update') }}" method="POST">
                     @csrf @method('PUT')
                     
+                    <div style="margin-bottom:1.5rem;padding:1rem 1.25rem;background:#f8fafc;border-left:4px solid #120A45;border-radius:8px;color:#1e293b;font-size:13px;line-height:1.6;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <i class="fa-solid fa-circle-info" style="margin-top: 3px; color: #120A45; font-size: 16px;"></i>
+                            <div>
+                                <strong style="display:block; margin-bottom: 4px; color: #120A45;">Informasi Data Kependudukan</strong>
+                                Sebagian besar data utama Anda (seperti Agama, Pendidikan, Alamat, dll) telah dikunci sesuai data registrasi. Apabila terdapat kesalahan atau perubahan data, silakan hubungi Perangkat Desa atau datang langsung ke Balai Desa.
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="form-grid grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 w-full">
                         
                         <!-- NIK - READONLY -->
@@ -137,41 +147,28 @@
                             </select>
                         </div>
 
-                        <!-- Agama - BISA EDIT -->
+                        <!-- Agama - READONLY -->
                         <div class="form-group">
-                            <label class="form-label">Agama <span class="text-red">*</span></label>
-                            <select class="form-select" name="agama">
-                                @foreach(['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu'] as $ag)
-                                <option value="{{ $ag }}" {{ ($penduduk->agama ?? 'Islam') === $ag ? 'selected' : '' }}>{{ $ag }}</option>
-                                @endforeach
-                            </select>
+                            <label class="form-label">Agama</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->agama ?? 'Islam' }}" disabled>
                         </div>
 
-                        <!-- Status Perkawinan - BISA EDIT -->
+                        <!-- Status Perkawinan - READONLY -->
                         <div class="form-group">
-                            <label class="form-label">Status Perkawinan <span class="text-red">*</span></label>
-                            <select class="form-select" name="status_perkawinan">
-                                @foreach(['Belum Kawin','Kawin','Cerai Hidup','Cerai Mati'] as $sp)
-                                <option value="{{ $sp }}" {{ ($penduduk->status_perkawinan ?? '') === $sp ? 'selected' : '' }}>{{ $sp }}</option>
-                                @endforeach
-                            </select>
+                            <label class="form-label">Status Perkawinan</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->status_perkawinan ?? '' }}" disabled>
                         </div>
 
-                        <!-- Pekerjaan - BISA EDIT -->
+                        <!-- Pekerjaan - READONLY -->
                         <div class="form-group">
-                            <label class="form-label">Pekerjaan <span class="text-red">*</span></label>
-                            <input type="text" class="form-input" name="pekerjaan"
-                                   value="{{ $penduduk->pekerjaan ?? '' }}" placeholder="Masukkan pekerjaan">
+                            <label class="form-label">Pekerjaan</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->pekerjaan ?? '' }}" disabled>
                         </div>
 
-                        <!-- Pendidikan - BISA EDIT -->
+                        <!-- Pendidikan - READONLY -->
                         <div class="form-group">
-                            <label class="form-label">Pendidikan <span class="text-red">*</span></label>
-                            <select class="form-select" name="pendidikan">
-                                @foreach(['Tidak Sekolah','SD / Sederajat','SMP / Sederajat','SMA / Sederajat','D3','S1','S2','S3'] as $pd)
-                                <option value="{{ $pd }}" {{ ($penduduk->pendidikan ?? '') === $pd ? 'selected' : '' }}>{{ $pd }}</option>
-                                @endforeach
-                            </select>
+                            <label class="form-label">Pendidikan</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->pendidikan ?? '' }}" disabled>
                         </div>
 
                         <!-- Nomor HP - BISA EDIT oleh User -->
@@ -190,22 +187,21 @@
                             @error('email')<span style="color:#ef4444;font-size:12px;margin-top:4px;display:block;">{{ $message }}</span>@enderror
                         </div>
 
-                        <!-- Alamat - BISA EDIT -->
+                        <!-- Alamat - READONLY -->
                         <div class="form-group full-width">
-                            <label class="form-label">Alamat <span class="text-red">*</span></label>
-                            <textarea class="form-input" name="alamat" rows="2" placeholder="Masukkan alamat lengkap">{{ $penduduk->alamat ?? '' }}</textarea>
-                            <span class="form-hint">Contoh: Jl. Mawar No. 5, RT 01/RW 02</span>
+                            <label class="form-label">Alamat</label>
+                            <textarea class="form-input" rows="2" disabled>{{ $penduduk->alamat ?? '' }}</textarea>
                         </div>
 
-                        <!-- RT/RW - BISA EDIT -->
+                        <!-- RT/RW - READONLY -->
                         <div class="form-group">
-                            <label class="form-label">RT <span class="text-red">*</span></label>
-                            <input type="text" class="form-input" name="rt" value="{{ $penduduk->rt ?? '' }}" placeholder="Contoh: 01">
+                            <label class="form-label">RT</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->rt ?? '' }}" disabled>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label">RW <span class="text-red">*</span></label>
-                            <input type="text" class="form-input" name="rw" value="{{ $penduduk->rw ?? '' }}" placeholder="Contoh: 02">
+                            <label class="form-label">RW</label>
+                            <input type="text" class="form-input" value="{{ $penduduk->rw ?? '' }}" disabled>
                         </div>
 
                     </div>

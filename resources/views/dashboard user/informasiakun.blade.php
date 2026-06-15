@@ -22,13 +22,13 @@
         <div class="profile-container">
             <!-- Hero Banner  -->
             <div class="profile-hero-banner">
+                <div class="hero-avatar">
+                    <div class="avatar-circle">{{ strtoupper(substr($penduduk->nama ?? $user->name ?? 'User', 0, 1)) }}</div>
+                </div>
+
                 <div class="hero-info">
                     <h2>{{ $penduduk->nama ?? $user->name }}</h2>
                     <p>{{ $user->email }}</p>
-                </div>
-                
-                <div class="hero-avatar">
-                    <div class="avatar-circle">{{ strtoupper(substr($penduduk->nama ?? $user->name ?? 'User', 0, 1)) }}</div>
                 </div>
             </div>
 

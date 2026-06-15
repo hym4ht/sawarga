@@ -310,7 +310,7 @@ body {
     white-space: nowrap;
 }
 .status i { font-size: 8px; }
-.status.warning { background: #fefce8; color: #ca8a04; }
+.status.warning { background: #fff7ed; color: #c2410c; }
 .status.info    { background: #eff6ff; color: #3b82f6; }
 .status.success { background: #ecfdf5; color: #10b981; }
 .status.danger  { background: #fee2e2; color: #991b1b; }

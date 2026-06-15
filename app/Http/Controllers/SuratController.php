@@ -370,10 +370,7 @@ class SuratController extends Controller
         }
         $html .= '</div></div>';
 
-        // Footer
-        $html .= '<div class="footer"><p>Dokumen ini digenerate secara otomatis oleh Sistem SAWARGA &mdash; ' . $namaDesa . '</p></div>';
-        $html .= '</body></html>';
-
+       
         // 6. Render dengan Dompdf
         $options = new Options();
         $options->set('isHtml5ParserEnabled', true);

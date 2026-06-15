@@ -96,15 +96,15 @@
                                     <span class="title">{{ $row->jenisSurat->nama_surat ?? '-' }}</span>
                                 </td>
                                 <td class="col-date">{{ $row->created_at->format('d-m-Y') }}</td>
-                                <td class="col-status">
-                                    @if($row->status === 'Selesai')
-                                        <span class="status success"><i class="fa-solid fa-circle"></i> Selesai</span>
-                                    @elseif($row->status === 'Menunggu')
-                                        <span class="status info"><i class="fa-solid fa-circle"></i> Diproses</span>
-                                    @else
-                                        <span class="status danger"><i class="fa-solid fa-circle"></i> Ditolak</span>
-                                    @endif
-                                </td>
+                                    <td class="col-status">
+                                        @if($row->status === 'Selesai')
+                                            <span class="status success"><i class="fa-solid fa-circle"></i> Selesai</span>
+                                        @elseif($row->status === 'Menunggu')
+                                            <span class="status warning"><i class="fa-solid fa-circle"></i> Menunggu</span>
+                                        @else
+                                            <span class="status danger"><i class="fa-solid fa-circle"></i> Ditolak</span>
+                                        @endif
+                                    </td>
                                 <td class="col-actions text-center">
                                     <div class="action-cell">
                                         <a href="{{ route('user.surat.detail', $row->id) }}" class="action-icon text-primary" title="Lihat Detail">

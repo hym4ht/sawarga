@@ -17,7 +17,7 @@
     {{-- ==================== NAVBAR ==================== --}}
     @include('website.component.navbar')
 
-    <section class="hero-umkm" style="background-image: url('{{ asset('images/umkm1.png') }}');">
+    <section class="hero-umkm" style="background-image: url('{{ asset('images/umkm1.webp') }}');">
         <div class="hero-overlay"></div>
         <div class="container hero-umkm-container">
             <h1 class="hero-title">

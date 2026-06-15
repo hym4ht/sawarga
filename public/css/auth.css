@@ -56,14 +56,14 @@ body {
 
 /* === LOGIN left background === */
 .login-left {
-    background-image: url('../images/baldes.png');
+    background-image: url('../images/baldes.webp');
     background-size: cover;
     background-position: center;
 }
 
 /* === REGISTER left background === */
 .register-left {
-    background-image: url('../images/baldes.png');
+    background-image: url('../images/baldes.webp');
     background-size: cover;
     background-position: center;
 }

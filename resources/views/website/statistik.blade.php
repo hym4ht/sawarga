@@ -30,7 +30,7 @@
                 </p>
             </div>
             <div class="hero-stats-image">
-                <img src="{{ asset('images/gambar.png') }}" alt="Dashboard Data Statistik">
+                <img src="{{ asset('images/gambar.webp') }}" alt="Dashboard Data Statistik">
             </div>
         </div>
     </section>
